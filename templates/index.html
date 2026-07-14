@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Crop Recommendation</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+
+const translations = {
+
+en:{
+title:"AI Crop Recommendation System",
+nitrogen:"Nitrogen (N)",
+phosphorus:"Phosphorus (P)",
+potassium:"Potassium (K)",
+temperature:"Temperature (°C)",
+humidity:"Humidity (%)",
+ph:"Soil pH",
+rainfall:"Rainfall (mm)",
+predict:"Predict Best Crop",
+language:"Select Language"
+},
+
+te:{
+title:"AI పంట సిఫార్సు వ్యవస్థ",
+nitrogen:"నైట్రోజన్ (N)",
+phosphorus:"ఫాస్ఫరస్ (P)",
+potassium:"పొటాషియం (K)",
+temperature:"ఉష్ణోగ్రత (°C)",
+humidity:"తేమ (%)",
+ph:"మట్టిలో pH",
+rainfall:"వర్షపాతం (mm)",
+predict:"ఉత్తమ పంట అంచనా వేయండి",
+language:"భాష ఎంచుకోండి"
+}
+
+}
+
+function changeLanguage(){
+
+let lang=document.getElementById("language").value
+
+document.getElementById("title").innerText=translations[lang].title
+document.getElementById("n_label").innerText=translations[lang].nitrogen
+document.getElementById("p_label").innerText=translations[lang].phosphorus
+document.getElementById("k_label").innerText=translations[lang].potassium
+document.getElementById("t_label").innerText=translations[lang].temperature
+document.getElementById("h_label").innerText=translations[lang].humidity
+document.getElementById("ph_label").innerText=translations[lang].ph
+document.getElementById("r_label").innerText=translations[lang].rainfall
+document.getElementById("predict_btn").innerText=translations[lang].predict
+document.getElementById("lang_label").innerText=translations[lang].language
+
+}
+
+</script>
+
+</head>
+
+<body class="bg-green-50 min-h-screen flex items-center justify-center p-6">
+
+<div class="w-full max-w-4xl bg-white shadow-xl rounded-2xl p-10">
+
+<h1 id="title" class="text-4xl font-bold text-center text-green-700 mb-8">
+AI Crop Recommendation System
+</h1>
+
+<form action="/predict" method="post" class="grid grid-cols-2 gap-6">
+
+<div>
+<label id="n_label">Nitrogen (N)</label>
+<input type="number" name="N" required class="w-full border p-3 rounded">
+</div>
+
+<div>
+<label id="p_label">Phosphorus (P)</label>
+<input type="number" name="P" required class="w-full border p-3 rounded">
+</div>
+
+<div>
+<label id="k_label">Potassium (K)</label>
+<input type="number" name="K" required class="w-full border p-3 rounded">
+</div>
+
+<div>
+<label id="t_label">Temperature (°C)</label>
+<input type="number" step="any" name="temperature" required class="w-full border p-3 rounded">
+</div>
+
+<div>
+<label id="h_label">Humidity (%)</label>
+<input type="number" step="any" name="humidity" required class="w-full border p-3 rounded">
+</div>
+
+<div>
+<label id="ph_label">Soil pH</label>
+<input type="number" step="any" name="ph" required class="w-full border p-3 rounded">
+</div>
+
+<div class="col-span-2">
+<label id="r_label">Rainfall (mm)</label>
+<input type="number" step="any" name="rainfall" required class="w-full border p-3 rounded">
+</div>
+
+<div class="col-span-2">
+
+<label id="lang_label">Select Language</label>
+
+<select id="language" name="language" onchange="changeLanguage()" class="w-full border p-3 rounded">
+
+<option value="en">English</option>
+<option value="te">తెలుగు</option>
+
+</select>
+
+</div>
+
+<button id="predict_btn" class="col-span-2 bg-green-600 hover:bg-green-700 text-white p-4 rounded-xl">
+
+Predict Best Crop
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
